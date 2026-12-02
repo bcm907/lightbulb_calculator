@@ -77,9 +77,9 @@
   /* String-light progress */
   .string{position:relative;display:flex;justify-content:space-between;align-items:flex-start;padding:0 4px}
   .string::before{content:"";position:absolute;left:10px;right:10px;top:-2px;height:14px;border-bottom:2px solid #3b3f4a;border-radius:0 0 50% 50%}
-  .sbulb{position:relative;width:22px;height:30px;background:none;border:0;padding:0;cursor:pointer}
-  .sbulb::before{content:"";position:absolute;left:8px;top:2px;width:6px;height:7px;background:#5a5f6b;border-radius:2px}
-  .sbulb::after{content:"";position:absolute;left:4px;top:9px;width:14px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  .sbulb{position:relative;width:36px;height:44px;margin:0 -7px;background:none;border:0;padding:0;cursor:pointer}
+  .sbulb::before{content:"";position:absolute;left:calc(50% - 3px);top:2px;width:6px;height:7px;background:#5a5f6b;border-radius:2px}
+  .sbulb::after{content:"";position:absolute;left:calc(50% - 7px);top:9px;width:14px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
     background:#22252d;border:1px solid #3b3f4a;transition:background .4s,box-shadow .4s}
   .sbulb.done::after{background:rgb(var(--glow-rgb)/.6);box-shadow:0 0 10px rgb(var(--glow-rgb)/.5)}
   .sbulb.now::after{background:var(--glow);animation:pulse-glow 1.8s ease-in-out infinite}
@@ -96,8 +96,8 @@
   .mark-label{animation:puff-in-center .45s cubic-bezier(.47,0,.745,.715) both}
   @keyframes ring-pulse{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.6);opacity:0}}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .tile .here{font-family:"Share Tech Mono",monospace;font-size:.66rem;letter-spacing:.06em;color:var(--good)}
-  .tile.away{opacity:.6}
+  .tile .here{font-family:"Share Tech Mono",monospace;font-size:.75rem;letter-spacing:.06em;color:var(--good)}
+  .tile.away{opacity:.78}
 
   /* Choice cards */
   .choice{width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;
@@ -141,7 +141,7 @@
   .stepper output{min-width:60px;text-align:center;font-size:1.15rem;display:inline-block}
 
   /* Status pill */
-  .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;font-weight:700}
+  .pill{font-family:var(--font-body);letter-spacing:0;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;font-weight:700}
   .pill.good{background:rgba(110,231,154,.12);color:var(--good);border:1px solid rgba(110,231,154,.35)}
   .pill.warn{background:rgba(255,192,97,.12);color:var(--warn);border:1px solid rgba(255,192,97,.35)}
   .pill.bad{background:rgba(255,125,125,.12);color:var(--bad);border:1px solid rgba(255,125,125,.35)}
@@ -154,7 +154,7 @@
   .knob-ind::after{content:"";position:absolute;left:50%;top:10px;width:6px;height:28px;margin-left:-3px;border-radius:3px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
   .knob-tick{position:absolute;transform:translate(-50%,-50%);font-size:.8rem;font-family:"Share Tech Mono",monospace;color:var(--dim);background:none;border:0;padding:4px;cursor:pointer;line-height:1.1}
   .knob-tick.on{color:var(--glow);font-weight:700;text-shadow:0 0 8px var(--glow)}
-  .knob-tick .rec{display:block;font-size:.62rem;color:var(--good)}
+  .knob-tick .rec{display:block;font-size:.72rem;color:var(--good)}
 
   /* Wall switch (intro) */
   #intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 50%,#11131a,#050608);transition:opacity .9s ease}
@@ -182,14 +182,13 @@
   .face.front{background:linear-gradient(180deg,#fbfaf7,#e9e6df);color:#14161b;box-shadow:0 20px 40px rgba(0,0,0,.5)}
   .face.back{transform:rotateY(180deg);background:#f4f2ee;color:#111;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
   .box-band{height:46px;background:linear-gradient(90deg,rgb(var(--glow-rgb)),rgb(var(--glow-rgb)/.6));display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:800;color:#14161b}
-  .spot{position:relative;background:none;border:0;padding:2px 8px;border-radius:8px;cursor:pointer;color:inherit}
-  .spot::after{content:attr(data-n);position:absolute;top:-8px;right:-10px;width:22px;height:22px;border-radius:50%;
+  .spot{position:relative;background:none;border:0;padding:2px 8px 2px 32px;border-radius:8px;cursor:pointer;color:inherit}
+  .spot::after{content:attr(data-n);position:absolute;top:calc(50% - 11px);left:4px;width:22px;height:22px;border-radius:50%;
     background:#0c0d10;color:#fff;font:700 12px/22px "Share Tech Mono",monospace;text-align:center;box-shadow:0 0 0 3px rgb(var(--glow-rgb)/.9);animation:heartbeat 1.6s ease-in-out infinite both}
-  .box-band .spot::after{top:auto;bottom:-12px;right:-8px}
   .spot.seen::after{content:"✓";background:#0b6b31;box-shadow:0 0 0 3px #6ee79a;animation:none}
   .spot:hover{background:rgba(0,0,0,.07)}
   .lf{border:3px solid #000;padding:8px 10px;font-size:.88rem;background:#fff}
-  .lf h4{font:800 1.25rem "Bricolage Grotesque",sans-serif;border-bottom:8px solid #000;margin:0 0 4px}
+  .lf h3{font:800 1.25rem "Bricolage Grotesque",sans-serif;border-bottom:8px solid #000;margin:0 0 4px}
   .lf .row{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #000;padding:5px 0;width:100%;text-align:left}
   .appear-bar{position:relative;height:12px;border-radius:4px;margin:4px 0;background:linear-gradient(90deg,#ff9a3c,#ffe0b5,#fff4e6,#c9dcff)}
   .appear-bar i{position:absolute;top:-4px;width:4px;height:20px;background:#000;border-radius:2px}
@@ -240,7 +239,7 @@
     #stage{position:sticky;top:0;height:40svh;min-height:240px;z-index:15}
     #panel{border-radius:26px 26px 0 0;border-bottom:0;min-height:56svh;margin-top:-18px;
       padding:14px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-    .readout span:nth-child(n+3){display:none}
+    .readout span:nth-child(2),.readout span:nth-child(3){display:none}
     #hud{bottom:26px}
     #navBar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--night) 30%);padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
   }
@@ -305,8 +304,8 @@
       <g id="marks"></g>
     </svg>
     <div class="vignette"></div>
-    <div id="compareBar" aria-hidden="true">
-      <div class="grip">⇆</div>
+    <div id="compareBar">
+      <div class="grip" id="grip" tabindex="0" role="slider" aria-label="Compare divider. Use left and right arrows to move it." aria-valuemin="0" aria-valuemax="1200" aria-valuenow="600">⇆</div>
       <span class="cmp-label" id="cmpL" style="right:18px"></span>
       <span class="cmp-label" id="cmpR" style="left:18px"></span>
     </div>
@@ -316,11 +315,12 @@
         <span class="display font-extrabold text-xl" style="text-shadow:0 2px 12px #000">Bulb Buddy</span>
         <button id="mute" type="button" class="ml-1 rounded-full px-2 py-1 text-sm" style="background:rgba(0,0,0,.55);border:1px solid var(--line)" aria-pressed="false" aria-label="Mute sounds">🔊</button>
       </div>
-      <div class="readout meter" id="readout" aria-live="polite"></div>
+      <div class="readout meter" id="readout"></div>
     </div>
   </section>
 
-  <section id="panel" class="glass" aria-live="polite">
+  <section id="panel" class="glass">
+    <div id="sr" class="sr-only" role="status"></div>
     <div class="flex items-center gap-3 mb-4">
       <button id="home" class="home-btn" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
       <nav class="string flex-1" id="progress" aria-label="Progress"></nav>
@@ -880,7 +880,7 @@ var ROOMS = {
             note:["2 cups flour","1 tsp salt","Bake 350°F 25m"],
             ico:'<path d="M3 10h18M5 10v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2M1 10h2M21 10h2"/>'},
   bathroom:{name:"Bathroom", k:[3000,4000], lmSq:40, sqft:60, bulbs:3, fixture:"g25",
-            tip:"Bright, neutral light at the mirror shows true skin tones. Look for \"CRI 90+\" on the box for the most natural color.",
+            tip:"Bright, neutral light at the mirror shows true skin tones. Look for \"CRI 90+\" on the box. It means colors and skin tones look true.",
             note:["Dentist 3pm","Toothpaste","Call mom"],
             ico:'<path d="M2 12h20v3a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5zM5 12V5a2 2 0 0 1 3.5-1.3M6 20l-1 2M18 20l1 2"/>'},
   office:  {name:"Home office", k:[4000,5000], lmSq:35, sqft:120, bulbs:3, fixture:"a19",
@@ -900,11 +900,11 @@ var CLASSES = [
 var LIFE = {inc:1000, led:15000}, INC_PRICE = 1.5;
 
 var SHAPES = {
-  a19: {name:"Standard", code:"A19", where:"lamps and most ceiling lights", base:"E26"},
-  a21: {name:"Large", code:"A21", where:"bright fixtures and garages", base:"E26"},
-  br30:{name:"Flood", code:"BR30", where:"recessed \"can\" lights in the ceiling", base:"E26"},
-  g25: {name:"Globe", code:"G25", where:"bathroom vanity bars", base:"E26"},
-  b11: {name:"Candle", code:"B11", where:"chandeliers and wall sconces", base:"E12"}
+  a19: {name:"Standard", code:"A19", where:"lamps and most ceiling lights", base:"E26", max:1600},
+  a21: {name:"Large", code:"A21", where:"bright fixtures and garages", base:"E26", max:2600},
+  br30:{name:"Flood", code:"BR30", where:"recessed \"can\" lights in the ceiling", base:"E26", max:1100},
+  g25: {name:"Globe", code:"G25", where:"bathroom vanity bars", base:"E26", max:800},
+  b11: {name:"Candle", code:"B11", where:"chandeliers and wall sconces", base:"E12", max:500}
 };
 
 var MOODS = [
@@ -918,11 +918,11 @@ var K_SNAP = [2200,2700,3000,3500,4000,5000,6500];
 var K_STOPS = [[2200,[255,158,78]],[2700,[255,190,125]],[3000,[255,208,158]],[3500,[255,228,196]],[4000,[255,242,228]],[5000,[236,242,255]],[6500,[196,215,255]]];
 
 var SIZES = [
-  {sq:35,  name:"Walk-in closet"},
-  {sq:60,  name:"Small bathroom"},
-  {sq:150, name:"Bedroom"},
-  {sq:250, name:"Living room"},
-  {sq:400, name:"Open-plan space"}
+  {sq:35,  name:"Tiny", dims:"6 × 6 ft"},
+  {sq:60,  name:"Small", dims:"8 × 8 ft"},
+  {sq:150, name:"Medium", dims:"12 × 12 ft"},
+  {sq:250, name:"Large", dims:"14 × 18 ft"},
+  {sq:400, name:"Extra large", dims:"20 × 20 ft"}
 ];
 
 var PATHS = {
@@ -941,7 +941,7 @@ var SPOTS = {
             br30:[{x:420,y:22,t:"Recessed can light",d:"can"},{x:780,y:22,t:"Recessed can light",d:"can"}],
             b11:[{x:390,y:290,t:"Wall sconce",d:"sconce"},{x:810,y:290,t:"Wall sconce",d:"sconce"}]},
   kitchen: {a19:[{x:450,y:240,t:"Pendant lights"},{x:600,y:240,t:"Pendant lights"},{x:750,y:240,t:"Pendant lights"}],
-            br30:[{x:280,y:22,t:"Recessed can light",d:"can"},{x:920,y:22,t:"Recessed can light",d:"can"}]},
+            br30:[{x:380,y:22,t:"Recessed can light",d:"can"},{x:820,y:22,t:"Recessed can light",d:"can"}]},
   bathroom:{g25:[{x:575,y:180,t:"Vanity bar globes"},{x:630,y:180,t:"Vanity bar globes"},{x:685,y:180,t:"Vanity bar globes"}],
             a19:[{x:600,y:42,t:"Ceiling light"}],
             br30:[{x:330,y:22,t:"Recessed can over the tub",d:"can"}]},
@@ -963,7 +963,7 @@ var S = {
   sqft:250, bulbs:4, lmIdx:null, stepsL:6, stepsW:5, pacing:false,
   shape:"a19", dimmable:false, oldW:60, count:1,
   hours:3, rate:0.17, guess:200, played:false, year:0,
-  decoded:{}, lastDecode:null, flipped:false, muted:false, power:0, fshape:"a19"
+  decoded:{}, lastDecode:null, flipped:false, muted:false, power:0, fshape:"a19", roomPicked:false, wPicked:false, quiz:null
 };
 
 /* ================= HELPERS ================= */
@@ -1027,6 +1027,7 @@ function bulbIcon(id, size){
 function lineIcon(paths, size){
   return '<svg viewBox="0 0 24 24" width="'+(size||28)+'" height="'+(size||28)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
 }
+function announce(sel){ var el=typeof sel==="string"?$(sel):sel; var sr=$("#sr"); if (el && sr) sr.textContent=el.textContent.replace(/\s+/g," ").trim(); }
 function reanimate(el, cls){ if(!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
 /* ================= SOUND (generated in the browser, no files) ================= */
@@ -1148,11 +1149,17 @@ function placeCompareBar(){
     S.cmpX = clamp(clientToSvg(x), 0, 1200); paintScene();
   });
   bar.addEventListener("pointerup", function(){ dragging=false; });
+  $("#grip").addEventListener("keydown", function(e){
+    var d = e.key==="ArrowLeft" ? -40 : e.key==="ArrowRight" ? 40 : 0; if (!d) return;
+    e.preventDefault(); S.cmpX=clamp(S.cmpX+d,120,1080); $("#grip").setAttribute("aria-valuenow",Math.round(S.cmpX)); paintScene();
+  });
   window.addEventListener("resize", function(){ if (S.compare) placeCompareBar(); });
 })();
 
 function hud(){
   var c=cur(), ls=lmStatus(), col={good:"var(--good)",warn:"var(--warn)",bad:"var(--bad)"}[ls[0]];
+  var mi=steps().indexOf("mood"), show=(S.path==="free" && S.step>0) || (S.path && mi>=0 && S.maxStep>=mi);
+  $("#readout").hidden = !show;
   $("#readout").innerHTML =
     '<span><b>'+S.kelvin+'K</b> '+kName(S.kelvin)+'</span>'+
     '<span><b>'+fmtN(c.lm)+'</b> lm</span>'+
@@ -1162,11 +1169,14 @@ function hud(){
 
 /* ================= VIEWS ================= */
 function h2(eyebrow, title, lead){
-  return '<p class="eyebrow">'+eyebrow+'</p><h2 class="text-[1.7rem] leading-tight font-extrabold mt-1">'+title+'</h2>'+(lead?'<p class="lead mt-2">'+lead+'</p>':'');
+  return '<p class="eyebrow">'+eyebrow+'</p><h1 class="text-[1.7rem] leading-tight font-extrabold mt-1 outline-none" tabindex="-1" id="stepTitle">'+title+'</h1>'+(lead?'<p class="lead mt-2">'+lead+'</p>':'');
 }
 function pill(st, msg){ return '<div class="pill '+st+' mt-3">'+msg+'</div>'; }
+var STEP_NAMES = {count:["Fewer bulbs","More bulbs"], bulbs:["Fewer bulbs","More bulbs"], hours:["Fewer hours","More hours"],
+  rate:["Lower price","Higher price"], stepsL:["Fewer steps long","More steps long"], stepsW:["Fewer steps wide","More steps wide"]};
 function stepper(key, val){
-  return '<div class="stepper"><button type="button" data-act="inc" data-k="'+key+'" data-d="-1" aria-label="Less">−</button><output class="meter" id="out-'+key+'">'+val+'</output><button type="button" data-act="inc" data-k="'+key+'" data-d="1" aria-label="More">+</button></div>';
+  var n=STEP_NAMES[key]||["Less","More"];
+  return '<div class="stepper"><button type="button" data-act="inc" data-k="'+key+'" data-d="-1" aria-label="'+n[0]+'">−</button><output class="meter" id="out-'+key+'" aria-live="polite">'+val+'</output><button type="button" data-act="inc" data-k="'+key+'" data-d="1" aria-label="'+n[1]+'">+</button></div>';
 }
 
 var V = {};
@@ -1182,7 +1192,7 @@ V.why = {
       '<button class="choice" data-act="path" data-v="free" aria-pressed="'+(S.path==="free")+'">' +
         '<span class="ico" style="width:60px;display:grid;place-items:center">'+lineIcon('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',46)+'</span><span><b class="text-lg">Just explore</b><small>Pick any bulb, see where it goes in a room and play with its color.</small></span></button>' +
     '</div>' +
-    '<p class="lead mt-5 text-sm">Along the way you\'ll learn the 5 things that matter: <b class="text-ink">the room</b>, <b class="text-ink">light color</b>, <b class="text-ink">lumens</b>, <b class="text-ink">watts</b> and <b class="text-ink">cost</b>.</p>';
+    '<p class="lead mt-5 text-sm">Along the way you\'ll learn the 5 things that matter: <b class="text-ink">the room</b>, <b class="text-ink">light color</b>, <b class="text-ink">lumens</b> (brightness), <b class="text-ink">watts</b> (power used) and <b class="text-ink">cost</b>. You\'ll be shopping for <b class="text-ink">LED</b> bulbs, the modern energy-saving kind.</p>';
   },
   ready:function(){ return !!S.path; }
 };
@@ -1206,6 +1216,8 @@ V.free = {
     '<div class="explain mt-4 a-rise" id="freeInfo"><b>'+sh.name+' ('+sh.code+', '+sh.base+' base)</b><br>' +
       (here.length ? 'In a '+room().name.toLowerCase()+' you\'ll find it in the <b>'+names.join('</b> and <b>').toLowerCase()+'</b>. ' : 'You won\'t usually find this bulb in a '+room().name.toLowerCase()+'. ') +
       'It\'s typically used in '+ELSEWHERE[S.fshape]+'.' +
+      (function(){ var ok=CLASSES.filter(function(x){ return x.lm<=sh.max; }), lo=ok[0], hi=ok[ok.length-1];
+        return '<br><span class="text-dim text-sm">Brightness: about '+fmtN(lo.lm)+'–'+fmtN(sh.max)+' lumens. The LED uses only about '+(function(){ var hw=Math.max(lo.led,Math.round(sh.max/105)); return hw===lo.led ? lo.led : lo.led+'–'+hw; })()+' watts for that.</span>'; })() +
       (!here.length && homes.length ? '<div class="flex flex-wrap gap-2 mt-2">'+homes.map(function(id){ return '<button class="btn-ghost !min-h-0 !py-1 !px-3 text-sm" data-act="room" data-v="'+id+'">Show me the '+ROOMS[id].name.toLowerCase()+' →</button>'; }).join("")+'</div>' : '') +
     '</div>' +
     '<label for="kRange" class="flex justify-between mt-5 font-bold"><span>Light color</span><span class="meter text-glow" id="kOut">'+S.kelvin+'K · '+kName(S.kelvin)+'</span></label>' +
@@ -1248,17 +1260,18 @@ function drawMarks(){
 }
 
 V.room = {
+  ready:function(){ return S.roomPicked; },
   html:function(){
     return h2("The room", S.path==="replace" ? "Where is the burned-out bulb?" : "Which room are you lighting?", "Each room needs a different kind of light. Tap one and watch the room change.") +
     '<div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-3 gap-2 mt-4 stagger">' +
     Object.keys(ROOMS).map(function(id){
       var r=ROOMS[id];
-      return '<button class="tile" data-act="room" data-v="'+id+'" aria-pressed="'+(id===S.room)+'"><span style="color:var(--glow)">'+lineIcon(r.ico,30)+'</span><b class="text-sm">'+r.name+'</b></button>';
+      return '<button class="tile" data-act="room" data-v="'+id+'" aria-pressed="'+(S.roomPicked && id===S.room)+'"><span style="color:var(--glow)">'+lineIcon(r.ico,30)+'</span><b class="text-sm">'+r.name+'</b></button>';
     }).join("") + '</div>' +
     '<div class="explain mt-4" id="roomTip"><b>'+room().name+':</b> '+room().tip+'</div>' +
     '<div class="grid grid-cols-2 gap-2 mt-3 meter text-sm">' +
-      '<div class="rounded-xl p-3" style="background:var(--glass-2)"><span class="text-dim">BEST COLOR</span><br><b class="text-glow text-lg">'+room().k[0]+'–'+room().k[1]+'K</b></div>' +
-      '<div class="rounded-xl p-3" style="background:var(--glass-2)"><span class="text-dim">BRIGHTNESS</span><br><b class="text-glow text-lg">~'+room().lmSq+' lm/sq ft</b></div>' +
+      '<div class="rounded-xl p-3" style="background:var(--glass-2)"><span class="text-dim">BEST LIGHT COLOR</span><br><b class="text-glow text-lg">'+room().k[0]+'–'+room().k[1]+'K</b><br><span class="text-dim text-xs">'+kName(room().k[0])+(kName(room().k[0])!==kName(room().k[1])?' to '+kName(room().k[1]):'')+'</span></div>' +
+      '<div class="rounded-xl p-3" style="background:var(--glass-2)"><span class="text-dim">LIGHT NEEDED</span><br><b class="text-glow text-lg">~'+room().lmSq+' lumens</b><br><span class="text-dim text-xs">per square foot</span></div>' +
     '</div>';
   }
 };
@@ -1277,34 +1290,42 @@ V.shape = {
     '<button class="choice mt-4" data-act="dimmer" aria-pressed="'+S.dimmable+'">' +
       '<span class="ico">'+lineIcon('<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V10"/>',34)+'</span>' +
       '<span><b>Is this light on a dimmer switch?</b><small>'+(S.dimmable?'Yes. You need a bulb marked <b class="text-glow">dimmable</b>.':'No, it\'s a regular on/off switch. Tap if it dims.')+'</small></span></button>' +
+    shapeWarn() +
     '<p class="lead text-sm mt-3">Screw base: <b class="text-ink meter">'+SHAPES[S.shape].base+'</b> '+(SHAPES[S.shape].base==="E12"?'(the small "candelabra" size)':'(the regular household size)')+'</p>';
   }
 };
 
 V.oldwatts = {
+  ready:function(){ return S.wPicked; },
   html:function(){
-    return h2("Watts → lumens", "What number is printed on the old bulb?", "Look on the glass or the metal base for a number with a <b class='text-ink'>W</b>, like \"60W\". That's how much power old bulbs used.") +
+    return h2("Watts and brightness", "What number is printed on the old bulb?", "Look on the glass or the metal base for a number with a <b class='text-ink'>W</b>, like \"60W\". That's how much power old bulbs used.") +
     '<div class="flex items-center gap-4 mt-4">' +
       '<div class="a-swing" id="oldGlass" style="flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdfcf8,#d6d2c8);display:grid;place-items:center;color:#2b2d33;box-shadow:inset -6px -8px 16px rgba(0,0,0,.2)">' +
-        '<span class="meter text-center leading-tight" style="font-size:1.3rem">'+S.oldW+'W<br><span style="font-size:.75rem">120V</span></span></div>' +
+        '<span class="meter text-center leading-tight" style="font-size:1.3rem">'+(S.wPicked?S.oldW+'W':'??W')+'</span></div>' +
       '<div class="grid grid-cols-3 gap-2 flex-1">' +
         [40,60,75,100,150].map(function(w){
-          return '<button class="tile meter text-lg !py-2" data-act="oldw" data-v="'+w+'" aria-pressed="'+(w===S.oldW)+'">'+w+'W</button>';
+          return '<button class="tile meter text-lg !py-2" data-act="oldw" data-v="'+w+'" aria-pressed="'+(S.wPicked && w===S.oldW)+'">'+w+'W</button>';
         }).join("") +
         '<button class="tile text-xs !py-2" data-act="oldw" data-v="auto">Can\'t read it</button>' +
       '</div>' +
     '</div>' +
     '<div class="rounded-2xl p-4 mt-4 meter" id="convert" style="background:#05060a;border:1px solid var(--line)">' + convertHTML() + '</div>' +
-    '<div class="flex items-center justify-between gap-3 mt-4"><b>How many are you replacing?</b>' + stepper("count", S.count) + '</div>';
+    '<div class="flex items-center justify-between gap-3 mt-4"><b>How many are you replacing?</b>' + stepper("count", S.count) + '</div>' +
+    '<div class="rounded-2xl p-4 mt-4" style="background:rgb(var(--glow-rgb)/.1);border:1px solid rgb(var(--glow-rgb)/.4)"><b>Quick quiz:</b> which is brighter, an old '+cur().inc+'W bulb or a '+cur().led+'W LED?' +
+      '<div class="grid grid-cols-3 gap-2 mt-3">' + [["old","Old "+cur().inc+"W"],["led",cur().led+"W LED"],["same","Same"]].map(function(o){
+        return '<button class="tile !py-2 text-sm font-bold" data-act="quiz" data-v="'+o[0]+'" aria-pressed="'+(S.quiz===o[0])+'">'+o[1]+'</button>'; }).join("") + '</div>' +
+      '<div id="quizFb">'+(S.quiz ? (S.quiz==="same" ? pill("good","✓ Right! They give the same "+fmtN(cur().lm)+" lumens. The LED just uses less power.") : pill("bad","Not quite. They\'re the same brightness, "+fmtN(cur().lm)+" lumens. Watts measure power, not light.")) : '')+'</div>' +
+    '</div>';
   }
 };
 function convertHTML(){
-  var c=cur();
+  var c=cur(), r=room(), recLm=CLASSES.filter(function(x){ return x.lm >= r.sqft*r.lmSq/r.bulbs*0.92; })[0] || CLASSES[CLASSES.length-1];
+  var warn = lmStatus()[0]==="bad" ? '<p class="font-body text-sm mt-3" style="color:var(--warn);letter-spacing:0">Heads up: this is dim for a '+r.name.toLowerCase()+'. Most people use about '+fmtN(recLm.lm)+' lumens per bulb here.</p>' : '';
   return '<div class="grid grid-cols-3 text-center items-end gap-2">' +
     '<div><div class="text-dim text-xs">OLD BULB</div><div class="text-2xl" style="color:#ff9c6b">'+c.inc+'W</div></div>' +
     '<div><div class="text-dim text-xs">BRIGHTNESS</div><div class="text-3xl text-glow" style="text-shadow:0 0 14px var(--glow)">'+fmtN(c.lm)+'</div><div class="text-dim text-xs">LUMENS</div></div>' +
     '<div><div class="text-dim text-xs">NEW LED</div><div class="text-2xl" style="color:var(--good)">'+c.led+'W</div></div>' +
-  '</div><p class="font-body text-sm text-dim mt-3" style="letter-spacing:0">Same light with about <b class="text-ink">'+Math.round((1-c.led/c.inc)*100)+'% less power</b>. On the box, look for <b class="text-ink">"'+fmtN(c.lm)+' lumens"</b> or <b class="text-ink">"'+c.inc+'W equivalent"</b>.</p>';
+  '</div><p class="font-body text-sm text-dim mt-3" style="letter-spacing:0">Same light with about <b class="text-ink">'+Math.round((1-c.led/c.inc)*100)+'% less power</b>. On the box, look for <b class="text-ink">"'+fmtN(c.lm)+' lumens"</b> or <b class="text-ink">"'+c.inc+'W equivalent"</b>.</p>' + warn + shapeWarn();
 }
 
 V.mood = {
@@ -1316,6 +1337,7 @@ V.mood = {
       var c=rgb(kRGB(m.k)), rec = m.k>=r.k[0] && m.k<=r.k[1];
       return '<button class="choice !p-3 !gap-3" data-act="mood" data-v="'+m.k+'" aria-pressed="'+(S.kelvin===m.k)+'"><span class="orb" style="--c:'+c+'"></span><span><b>'+m.name+'</b><small class="meter">'+m.k+'K'+(rec?' <span style="color:var(--good)">★ BEST</span>':'')+'</small></span></button>';
     }).join("") + '</div>' +
+    '<p class="lead text-sm mt-2">Boxes use names like "Soft White" or "Daylight." Names vary by brand, so trust the K number.</p>' +
     '<label for="kRange" class="flex justify-between mt-4 font-bold"><span>Fine-tune</span><span class="meter text-glow" id="kOut">'+S.kelvin+'K · '+kName(S.kelvin)+'</span></label>' +
     '<input id="kRange" class="glow-range k-range" type="range" min="2200" max="6500" step="100" value="'+S.kelvin+'" data-bind="kelvin">' +
     '<div class="flex justify-between meter text-xs text-dim"><span>2200K WARM</span><span>6500K COOL</span></div>' +
@@ -1344,11 +1366,11 @@ V.size = {
     '<div class="grid grid-cols-3 gap-2 mt-4 stagger">' +
     SIZES.map(function(z){
       var px = Math.round(8+Math.sqrt(z.sq)*1.5);
-      return '<button class="tile" data-act="size" data-v="'+z.sq+'" aria-pressed="'+(!S.pacing && S.sqft===z.sq)+'"><span style="width:'+px+'px;height:'+px+'px;border:2px solid var(--glow);border-radius:4px;display:block"></span><b class="text-sm leading-tight">'+z.name+'</b><small class="meter">~'+z.sq+' sq ft</small></button>';
+      return '<button class="tile" data-act="size" data-v="'+z.sq+'" aria-pressed="'+(!S.pacing && S.sqft===z.sq)+'"><span style="width:'+px+'px;height:'+px+'px;border:2px solid var(--glow);border-radius:4px;display:block"></span><b class="text-sm leading-tight">'+z.name+'</b><small>'+z.dims+'</small><small class="meter">~'+z.sq+' sq ft</small></button>';
     }).join("") +
     '<button class="tile" data-act="pace" aria-pressed="'+S.pacing+'"><span style="color:var(--glow)">'+lineIcon('<path d="M7 20c-1.5 0-2.5-1.5-2-3l1-4c.4-1.4 2.6-1.4 3 0l1 4c.5 1.5-.5 3-2 3zM16 11c-1.5 0-2.5-1.5-2-3l1-4c.4-1.4 2.6-1.4 3 0l1 4c.5 1.5-.5 3-2 3z"/>',28)+'</span><b class="text-sm">Count my steps</b><small>walk it out</small></button>' +
     '</div>' +
-    (S.pacing ? '<div class="mt-3"><p class="lead text-sm">Walk heel-to-toe across the room. One normal step is about 2.5 ft.</p>' +
+    (S.pacing ? '<div class="mt-3"><p class="lead text-sm">Walk across the room with normal steps. Each step is about 2.5 feet.</p>' +
       '<div class="flex flex-wrap items-center gap-3 mt-2"><span>Long</span>'+stepper("stepsL",S.stepsL)+'<span>× Wide</span>'+stepper("stepsW",S.stepsW)+'</div></div>' : '') +
     '<div class="flex items-center justify-between gap-3 mt-4"><b>Bulbs in the room</b>'+stepper("bulbs", S.bulbs)+'</div>' +
     '<div class="rounded-2xl p-4 mt-4 meter text-sm leading-7" id="math" style="background:#05060a;border:1px solid var(--line)">'+mathHTML()+'</div>' +
@@ -1360,13 +1382,14 @@ V.size = {
 };
 function mathHTML(){
   var r=room(), need=needTotal(), per=need/S.bulbs, rc=CLASSES[recIdx()];
-  return S.sqft+' sq ft × '+r.lmSq+' lm = <b class="text-glow">'+fmtN(need)+' lumens</b> total<br>' +
+  return S.sqft+' sq ft × '+r.lmSq+' lumens per sq ft = <b class="text-glow">'+fmtN(need)+' lumens</b> total<br>' +
     fmtN(need)+' ÷ '+S.bulbs+' bulbs ≈ <b class="text-glow">'+fmtN(per)+' lm each</b><br>' +
-    '→ buy <b class="text-glow">'+fmtN(rc.lm)+' lumen</b> bulbs <span class="text-dim">("'+rc.inc+'W equivalent")</span>';
+    '→ buy <b class="text-glow">'+fmtN(rc.lm)+' lumen</b> bulbs <span class="text-dim">("'+rc.inc+'W equivalent")</span>' +
+    '<p class="font-body text-dim mt-2" style="letter-spacing:0">Watts tell you how much power a bulb uses, not how bright it is. That\'s why boxes say "equivalent".</p>';
 }
 function lmFeedback(){
   var ls=lmStatus(), c=cur();
-  var m = {"Too dim":"Too dim. Can you read the note in the room?", "A bit dim":"A bit dim. Cozy, but hard to read by.",
+  var m = {"Too dim":"Too dim. Can you still read the paper in the picture?", "A bit dim":"A bit dim. Cozy, but hard to read by.",
     "Just right":"✓ Just right. "+qty()+" × "+fmtN(c.lm)+" lm lights this room well.", "Brighter than needed":"Brighter than needed. Expect glare."}[ls[1]];
   var extra = (needTotal()/S.bulbs > 2600*1.05) ? '<p class="text-sm text-dim mt-2">Even the brightest bulb isn\'t enough. Add more bulbs or lamps.</p>' : '';
   return pill(ls[0], m) + extra;
@@ -1377,7 +1400,7 @@ function knobHTML(){
   return '<div class="knob-wrap mt-2" id="knobWrap">' +
     CLASSES.map(function(c,i){
       var a=(KNOB_ANG[i]-90)*Math.PI/180, x=50+Math.cos(a)*44, y=50+Math.sin(a)*44;
-      return '<button class="knob-tick" data-act="knob" data-v="'+i+'" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%"></button>';
+      return '<button class="knob-tick" data-act="knob" data-v="'+i+'" aria-label="'+c.lm+' lumens ('+c.inc+'W equivalent)" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%"></button>';
     }).join("") +
     '<div class="knob" id="knob" role="slider" tabindex="0" aria-label="Bulb brightness in lumens" aria-valuemin="450" aria-valuemax="2600" aria-valuenow="'+cur().lm+'"><div class="knob-ind" id="knobInd" style="transform:rotate('+KNOB_ANG[idx]+'deg)"></div></div>' +
   '</div>';
@@ -1386,6 +1409,7 @@ function updateKnob(){
   var idx=CLASSES.indexOf(cur()), rec=recIdx(), ind=$("#knobInd"); if(!ind) return;
   ind.style.transform="rotate("+KNOB_ANG[idx]+"deg)";
   $("#knob").setAttribute("aria-valuenow", cur().lm);
+  $("#knob").setAttribute("aria-valuetext", fmtN(cur().lm)+" lumens ("+cur().inc+"W equivalent)");
   Array.prototype.forEach.call(document.querySelectorAll(".knob-tick"), function(t,i){
     t.classList.toggle("on", i===idx);
     t.innerHTML = fmtN(CLASSES[i].lm) + (i===rec?'<span class="rec">BEST</span>':'');
@@ -1396,7 +1420,7 @@ function setKnob(i){
   var was = CLASSES.indexOf(cur());
   S.lmIdx = (i===recIdx()) ? null : i;
   if (i!==was) sTick();
-  paintScene(); V.size.update();
+  paintScene(); V.size.update(); announce("#lmFb");
 }
 function bindKnob(){
   var wrap=$("#knobWrap"), knob=$("#knob"); if(!knob) return;
@@ -1422,13 +1446,13 @@ V.cost = {
   html:function(){
     return h2("Cost", "What will it really cost?", "The shelf price is the small part. Electricity is the big one.") +
     '<div class="rounded-2xl p-4 mt-4" style="background:rgb(var(--glow-rgb)/.1);border:1px solid rgb(var(--glow-rgb)/.4)">' +
-      '<b>Guess first:</b> over 10 years, how much would your '+qty()+' bulb'+(qty()>1?'s':'')+' save as LEDs instead of old-style bulbs?' +
+      '<b>Guess first:</b> over 10 years, how much would your '+qty()+' bulb'+(qty()>1?'s':'')+' save as LEDs instead of old-style (incandescent) bulbs, the kind with a glowing wire inside?' +
       '<label class="flex justify-between mt-2 font-bold" for="guess"><span>My guess</span><span class="meter text-glow text-lg" id="gOut">$'+S.guess+(S.guess>=1000?'+':'')+'</span></label>' +
       '<input id="guess" class="glow-range" type="range" min="0" max="1000" step="10" value="'+S.guess+'" data-bind="guess">' +
     '</div>' +
     '<div class="flex flex-wrap justify-between gap-3 mt-4">' +
       '<div><div class="text-sm text-dim mb-1">Hours on per day</div>'+stepper("hours",S.hours)+'</div>' +
-      '<div><div class="text-sm text-dim mb-1">Electric rate</div>'+stepper("rate",Math.round(S.rate*100)+"¢")+'</div>' +
+      '<div><div class="text-sm text-dim mb-1">Price per kWh <span class="text-xs">(on your power bill)</span></div>'+stepper("rate",Math.round(S.rate*100)+"¢")+'</div>' +
     '</div>' +
     '<div class="rounded-2xl p-3 mt-4" style="background:#05060a;border:1px solid var(--line)">' +
       '<div class="flex items-center justify-between"><span class="meter text-2xl text-glow" id="yr">YEAR 00</span><button class="btn-glow !py-2 !min-h-0" id="play" data-act="play">'+(S.played?'↺ Replay':'▶ Play 10 years')+'</button></div>' +
@@ -1448,11 +1472,11 @@ function jarsSVG(){
       '<rect x="'+(x+8)+'" y="42" width="94" height="12" rx="4" fill="#3b3f4a"/>' +
       '<g id="jd'+id+'"></g>' +
       '<text x="'+(x+55)+'" y="30" text-anchor="middle" font-family="Share Tech Mono, monospace" font-size="22" fill="#ffffff" id="jv'+id+'">$0</text>' +
-      '<text x="'+(x+55)+'" y="226" text-anchor="middle" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="15" fill="'+col+'">'+label+'</text>';
+      '<text x="'+(x+55)+'" y="226" text-anchor="middle" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="13" fill="'+col+'">'+label+'</text>';
   };
   return '<svg class="jar-svg mt-2" viewBox="0 0 320 232" role="img" aria-label="Money spent on old-style bulbs compared with LED">' +
     '<defs><pattern id="coinPat" width="22" height="9" patternUnits="userSpaceOnUse"><rect width="22" height="9" fill="#d9a520"/><ellipse cx="11" cy="4.5" rx="10" ry="3.6" fill="#f5c542" stroke="#a87a12" stroke-width="1"/></pattern></defs>' +
-    jar(26,"I","Old-style bulb","#ff9c6b") + jar(184,"L","LED","#6ee79a") + '</svg>';
+    jar(26,"I",qty()+" old-style bulb"+(qty()>1?"s":""),"#ff9c6b") + jar(184,"L",qty()+" LED bulb"+(qty()>1?"s":""),"#6ee79a") + '</svg>';
 }
 var jarMax=1;
 function drawJars(year){
@@ -1496,7 +1520,7 @@ function revealCost(){
   var save=costAt("inc",10).total-costAt("led",10).total, diff=Math.abs(S.guess-save), close=diff<=Math.max(25,save*0.2);
   $("#costFb").innerHTML = '<div class="explain mt-4 a-rise"><b class="text-xl">'+(close?'🎯 Nailed it!':'You\'d save '+fmt$(save))+'</b><br>' +
     (close?'You\'d save <b>'+fmt$(save)+'</b> and you guessed $'+S.guess+'. ':'You guessed $'+S.guess+'. ') +
-    'An LED costs a bit more on the shelf, but it uses about '+Math.round((1-cur().led/cur().inc)*100)+'% less electricity and lasts about 15 times longer. Most old-style bulbs haven\'t been sold in the U.S. since 2023.</div>';
+    'An LED costs a bit more on the shelf, but it uses about '+Math.round((1-cur().led/cur().inc)*100)+'% less electricity and lasts about 15 times longer. Since 2023, U.S. stores can\'t sell most everyday incandescent bulbs. That\'s why LEDs are now the standard.</div>';
 }
 
 V.decoder = {
@@ -1505,8 +1529,9 @@ V.decoder = {
     var spot=function(key,num,inner,cls){ return '<button class="spot '+(S.decoded[key]?'seen ':'')+(cls||'')+'" data-act="decode" data-v="'+key+'" data-n="'+num+'">'+inner+'</button>'; };
     var yrs = Math.round(LIFE.led/(S.hours*365)*10)/10;
     return h2("Read the box", "Decode a bulb box", "Store shelves are confusing. Tap each numbered spot to learn what it means, then turn the box over.") +
+    '<div class="explain mt-4" id="explain">'+(S.lastDecode?EXPLAIN[S.lastDecode]():'Start with spot <b>2</b>. It\'s the most confusing thing on the box.')+'</div>' +
     '<div class="box3d mt-6 a-bounce"><div class="box-inner'+(S.flipped?' flipped':'')+'" id="boxInner">' +
-      '<div class="face front flex flex-col">' +
+      '<div class="face front flex flex-col"'+(S.flipped?' inert':'')+'>' +
         '<div class="box-band"><span class="meter">LED</span>'+spot("shape",1,'<span class="meter">'+sh.code+'</span>')+'</div>' +
         '<div class="flex-1 flex flex-col items-center justify-center gap-1 px-3 text-center">' +
           '<div style="color:rgb(var(--glow-rgb));filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 10px rgb(var(--glow-rgb)))">'+bulbIcon(S.shape,58)+'</div>' +
@@ -1516,22 +1541,21 @@ V.decoder = {
           '<div class="flex gap-4 mt-1">'+spot("base",5,'<span class="meter text-sm border border-black rounded px-1">'+sh.base+'</span>')+spot("dim",6,'<span class="text-sm font-bold">'+(S.dimmable?'Dimmable':'Non-dimmable')+'</span>')+'</div>' +
         '</div>' +
       '</div>' +
-      '<div class="face back">' +
-        '<div class="lf"><h4>Lighting Facts</h4>' +
+      '<div class="face back"'+(S.flipped?'':' inert')+'>' +
+        '<div class="lf"><h3>Lighting Facts</h3>' +
           '<div class="row"><span>Brightness</span><b>'+fmtN(c.lm)+' lumens</b></div>' +
-          spot("yearly",7,'<span class="row" style="border:0;padding:0"><span>Estimated Yearly Energy Cost</span><b>'+fmt$(c.led*S.hours*365/1000*S.rate)+'</b></span>','!block !w-full !text-left !px-0') +
-          '<div class="text-[11px] border-b border-black pb-1">Based on '+S.hours+' hrs/day, '+Math.round(S.rate*100)+'¢/kWh. Cost depends on rates and use.</div>' +
-          spot("life",8,'<span class="row" style="border:0;padding:0"><span>Life</span><b>'+yrs+' years</b></span>','!block !w-full !text-left !px-0') +
-          '<div class="py-1 border-y border-black"><span>Light Appearance</span><div class="appear-bar"><i style="left:calc('+((k-2200)/43).toFixed(1)+'% - 2px)"></i></div><div class="flex justify-between text-[11px]"><span>Warm</span><b>'+k+'K</b><span>Cool</span></div></div>' +
-          spot("watts",9,'<span class="row" style="border:0;padding:0"><span>Energy Used</span><b>'+c.led+' watts</b></span>','!block !w-full !text-left !px-0') +
+          spot("yearly",7,'<span class="row" style="border:0;padding:0"><span>Estimated Yearly Energy Cost</span><b>'+fmt$(c.led*S.hours*365/1000*S.rate)+'</b></span>','!block !w-full !text-left !pr-0') +
+          '<div class="text-[12px] border-b border-black pb-1">Based on '+S.hours+' hrs/day, '+Math.round(S.rate*100)+'¢/kWh. Cost depends on rates and use.</div>' +
+          spot("life",8,'<span class="row" style="border:0;padding:0"><span>Life</span><b>'+yrs+' years</b></span>','!block !w-full !text-left !pr-0') +
+          '<div class="py-1 border-y border-black"><span>Light Appearance</span><div class="appear-bar"><i style="left:calc('+((k-2200)/43).toFixed(1)+'% - 2px)"></i></div><div class="flex justify-between text-[12px]"><span>Warm</span><b>'+k+'K</b><span>Cool</span></div></div>' +
+          spot("watts",9,'<span class="row" style="border:0;padding:0"><span>Energy Used</span><b>'+c.led+' watts</b></span>','!block !w-full !text-left !pr-0') +
         '</div>' +
-        '<p class="text-[11px] mt-2 text-center" style="color:#333">Example label for learning. Every brand varies a little.</p>' +
+        '<p class="text-[12px] mt-2 text-center" style="color:#333">Example label for learning. Every brand varies a little.</p>' +
       '</div>' +
     '</div></div>' +
     '<div class="flex justify-center mt-4"><button class="btn-ghost" data-act="flip">↻ Turn the box over</button></div>' +
     '<div class="flex items-center justify-between mt-4 meter text-sm"><span>DECODED</span><span class="text-glow">'+n+' / 9</span></div>' +
-    '<div class="h-2 rounded-full mt-1" style="background:#22252d"><div class="h-2 rounded-full" style="width:'+(n/9*100)+'%;background:var(--glow);box-shadow:0 0 10px var(--glow);transition:width .4s"></div></div>' +
-    '<div class="explain mt-3" id="explain">'+(S.lastDecode?EXPLAIN[S.lastDecode]():'Start with spot <b>2</b>. It\'s the most confusing thing on the box.')+'</div>';
+    '<div class="h-2 rounded-full mt-1" style="background:#22252d"><div class="h-2 rounded-full" style="width:'+(n/9*100)+'%;background:var(--glow);box-shadow:0 0 10px var(--glow);transition:width .4s"></div></div>';
   }
 };
 var EXPLAIN = {
@@ -1541,8 +1565,8 @@ var EXPLAIN = {
   shape:function(){ var s=SHAPES[S.shape]; return '<b>'+s.code+' is the shape code.</b> "'+s.name+'" bulbs are made for '+s.where+'. Match the shape of the bulb you\'re replacing.'; },
   base:function(){ return '<b>'+SHAPES[S.shape].base+' is the screw base.</b> E26 is the regular household size. E12 is the small candelabra size. The wrong base won\'t screw in.'; },
   dim:function(){ return S.dimmable ? '<b>Dimmable.</b> Your light is on a dimmer, so this word must be on the box. Non-dimmable LEDs can flicker or buzz on a dimmer.' : '<b>Dimmable or not?</b> It only matters if your switch is a dimmer. A non-dimmable LED on a dimmer can flicker or buzz.'; },
-  yearly:function(){ var c=cur(); return '<b>Yearly cost: '+fmt$(c.led*S.hours*365/1000*S.rate)+' per bulb</b> at your rate. The old '+c.inc+'W bulb would cost about '+fmt$(c.inc*S.hours*365/1000*S.rate)+' a year.'; },
-  life:function(){ return '<b>Life: '+(Math.round(LIFE.led/(S.hours*365)*10)/10)+' years</b> at '+S.hours+' hours a day (about 15,000 hours). An old bulb lasted around 1,000 hours, less than a year.'; },
+  yearly:function(){ var c=cur(); return '<b>Yearly cost: '+fmt$(c.led*S.hours*365/1000*S.rate)+' per bulb</b> at your rate. The old '+c.inc+'W bulb would cost about '+fmt$(c.inc*S.hours*365/1000*S.rate)+' a year. (A kWh, or kilowatt-hour, is how power companies measure the electricity you use.)'; },
+  life:function(){ return '<b>Life: '+(Math.round(LIFE.led/(S.hours*365)*10)/10)+' years</b> at '+S.hours+' hours a day (about 15,000 hours). An old-style bulb lasted about 1,000 hours, which is only '+(1000/(S.hours*365)).toFixed(1)+' years at that rate.'; },
   watts:function(){ var c=cur(); return '<b>Energy used: '+c.led+' watts.</b> This is the <i>real</i> power the bulb uses, about '+Math.round((1-c.led/c.inc)*100)+'% less than the old '+c.inc+'W bulb for the same light.'; }
 };
 
@@ -1558,18 +1582,20 @@ V.card = {
         '<div><p class="eyebrow">Bulb ID · '+room().name+'</p><p class="display text-2xl font-extrabold leading-tight">'+qty()+' × LED '+sh.code+'</p><p class="text-dim">'+fmtN(c.lm)+' lumens, '+kName(k)+'</p></div>' +
       '</div>' +
       '<div class="grid grid-cols-2 gap-x-4 gap-y-3 px-5 pb-5">' +
-        spec("Brightness", fmtN(c.lm)+" lm") + spec("Same as old", c.inc+"W") +
-        spec("Color", k+"K") + spec("Real power", c.led+"W") +
+        spec("Brightness", fmtN(shapeLm())+" lm") + spec("Old bulb equivalent", c.inc+"W") +
+        spec("Color", k+"K") + spec("Actually uses", c.led+"W") +
         spec("Base", sh.base) + spec("Dimmable", S.dimmable?"Must be":"Not needed") +
-        (S.room==="bathroom" ? spec("Extra","CRI 90+") : "") +
+        (S.room==="bathroom" ? spec("Look for","CRI 90+ (true colors)") : "") +
         spec("Cost today", "≈ "+fmt$(c.price*qty())) +
       '</div>' +
       '<div class="relative"><span class="notch" style="left:-14px"></span><span class="notch" style="right:-14px"></span><div class="perf"></div></div>' +
-      '<div class="px-5 py-4 flex items-center justify-between gap-3"><span class="meter text-sm text-dim">10-YR SAVINGS VS OLD</span><b class="meter text-xl" style="color:var(--good)">'+fmt$(costAt("inc",10).total-costAt("led",10).total)+'</b></div>' +
+      '<div class="px-5 py-4 flex items-center justify-between gap-3"><span class="meter text-sm text-dim">SAVES OVER 10 YEARS VS. OLD BULBS</span><b class="meter text-xl" style="color:var(--good)">'+fmt$(costAt("inc",10).total-costAt("led",10).total)+'</b></div>' +
     '</div>' +
     '<p class="font-bold mt-5">Search for this exact bulb:</p>' +
     '<div class="grid grid-cols-2 gap-2 mt-2 stagger">' + stores.map(function(s){ return '<a class="store" href="'+s[1]+'" target="_blank" rel="noopener">'+lineIcon('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',20)+s[0]+'</a>'; }).join("") + '</div>' +
     '<p class="text-xs text-dim mt-2 meter">SEARCH: '+searchTerm()+'</p>' +
+    shapeWarn() +
+    '<p class="lead text-sm mt-3"><b class="text-ink">Tip:</b> bring the old bulb with you so you can match its shape and base in the store.</p>' +
     '<div class="flex flex-wrap gap-2 mt-4"><button class="btn-ghost" data-act="copy">Copy list</button><button class="btn-ghost" data-act="print">Print</button><span id="copyMsg" class="self-center text-glow" role="status"></span></div>';
   },
   after:function(){
@@ -1580,7 +1606,12 @@ V.card = {
     }
   }
 };
-function searchTerm(){ return "LED "+SHAPES[S.shape].code+" "+cur().lm+" lumens "+snapK(S.kelvin)+"K"+(S.dimmable?" dimmable":""); }
+function shapeLm(){ var m=SHAPES[S.shape].max, c=cur(); if (c.lm<=m) return c.lm; var ok=CLASSES.filter(function(x){ return x.lm<=m; }); return ok.length?ok[ok.length-1].lm:c.lm; }
+function shapeWarn(){
+  var sh=SHAPES[S.shape], c=cur(); if (c.lm<=sh.max) return "";
+  return pill("warn", sh.name+" ("+sh.code+") bulbs only go up to about "+fmtN(sh.max)+" lumens. Use more bulbs, or a different shape if your fixture allows it.");
+}
+function searchTerm(){ return "LED "+SHAPES[S.shape].code+" "+shapeLm()+" lumens "+snapK(S.kelvin)+"K"+(S.dimmable?" dimmable":""); }
 
 /* ================= RENDER ================= */
 function render(animate){
@@ -1588,6 +1619,7 @@ function render(animate){
   var keep = body.scrollTop;
   body.innerHTML = '<div class="'+(animate?'a-right':'calm')+'">'+v.html()+'</div>';
   body.scrollTop = animate ? 0 : keep;
+  if (animate && !$("#intro")){ var t=$("#stepTitle"); if (t) t.focus({preventScroll:true}); }
   if (v.after && animate) v.after(); else if (v.after && id==="cost") v.after();
   drawMarks(); progress(); nav(); paintScene();
   if (id==="size") bindKnob();
@@ -1605,7 +1637,9 @@ function nav(){
   $("#next").hidden = S.path==="free" && S.step===steps().length-1;
   var last = S.step===steps().length-1;
   $("#next").textContent = last ? "Start over ↺" : "Next: " + LABELS[steps()[S.step+1]] + " →";
-  $("#next").disabled = !last && !!V[currentId()].ready && !V[currentId()].ready();
+  var blocked = !last && !!V[currentId()].ready && !V[currentId()].ready();
+  $("#next").disabled = blocked;
+  if (blocked) $("#next").textContent = {why:"Pick one to start",room:"Pick a room first",oldwatts:"Pick the watts first"}[currentId()] || "Make a choice first";
 }
 function go(i){
   S.step = clamp(i,0,steps().length-1);
@@ -1629,13 +1663,14 @@ $("#panel").addEventListener("click", function(e){
   var act=b.dataset.act, v=b.dataset.v;
   switch(act){
     case "path": S.path=v; S.maxStep=0; sClick(); go(1); break;
-    case "room": setRoom(v); break;
+    case "room": S.roomPicked=true; if (v===S.room){ sTick(); render(false); } else setRoom(v); break;
+    case "quiz": S.quiz=v; if (v==="same") sDing(); else sTick(); render(false); reanimate($("#quizFb"),"a-puff"); announce("#quizFb"); break;
     case "fshape": S.fshape=v; sTick(); render(false); reanimate($("#freeInfo"),"a-puff"); break;
     case "fk": S.kelvin=+v; sTick(); paintScene(); V.free.update(); break;
     case "shape": S.shape=v; sTick(); render(false); break;
     case "dimmer": S.dimmable=!S.dimmable; sClick(); render(false); break;
     case "oldw":
-      S.oldW = v==="auto" ? CLASSES[recIdx()].inc : +v; sTick(); render(false);
+      S.oldW = v==="auto" ? (CLASSES.filter(function(x){ var r=room(); return x.lm >= r.sqft*r.lmSq/r.bulbs*0.92; })[0]||CLASSES[1]).inc : +v; S.wPicked=true; sTick(); render(false); announce("#convert");
       reanimate($("#convert"),"a-puff"); reanimate($("#oldGlass"),"a-jello");
       break;
     case "mood": S.kelvin=+v; sTick(); paintScene(); V.mood.update(); break;
@@ -1647,14 +1682,15 @@ $("#panel").addEventListener("click", function(e){
     case "knob": setKnob(+v); break;
     case "inc": incr(b.dataset.k, +b.dataset.d); break;
     case "play": play(); break;
-    case "flip": S.flipped=!S.flipped; $("#boxInner").classList.toggle("flipped", S.flipped); sClick(); break;
+    case "flip": S.flipped=!S.flipped; $("#boxInner").classList.toggle("flipped", S.flipped);
+      $(".face.front").inert=S.flipped; $(".face.back").inert=!S.flipped; sClick(); break;
     case "decode":
       var first=!S.decoded[v]; S.decoded[v]=true; S.lastDecode=v;
       if (["yearly","life","watts"].indexOf(v)>=0) S.flipped=true;
       if (first) sDing(); else sTick();
       render(false);
       reanimate($("#explain"),"a-puff");
-      $("#explain").scrollIntoView({block:"nearest",behavior:"smooth"});
+      $("#explain").scrollIntoView({block:"nearest",behavior:"smooth"}); announce("#explain");
       if (Object.keys(S.decoded).length===9 && first){
         $("#explain").innerHTML += '<p class="mt-2 font-bold" style="color:var(--good)">You can read any bulb box now.</p>';
         if (window.confetti) confetti({particleCount:60,spread:60,origin:{y:0.8}});
@@ -1681,7 +1717,7 @@ function incr(k,d){
 }
 $("#panel").addEventListener("input", function(e){
   var t=e.target; if (!t.dataset || !t.dataset.bind) return;
-  if (t.dataset.bind==="kelvin"){ S.kelvin=+t.value; paintScene(); var vv=V[currentId()]; if (vv.update) vv.update(); }
+  if (t.dataset.bind==="kelvin"){ S.kelvin=+t.value; paintScene(); var vv=V[currentId()]; if (vv.update) vv.update(); announce("#kFb"); }
   if (t.dataset.bind==="guess"){ S.guess=+t.value; $("#gOut").textContent="$"+S.guess+(S.guess>=1000?"+":""); if (S.played) revealCost(); }
 });
 $("#back").addEventListener("click", function(){ go(S.step-1); });
@@ -1689,6 +1725,8 @@ $("#home").addEventListener("click", function(){ S.compare=false; sClick(); go(0
 $("#next").addEventListener("click", function(){
   if (S.step===steps().length-1){
     S.path=null; S.maxStep=0; S.decoded={}; S.lastDecode=null; S.flipped=false; S.played=false; S.year=0;
+    S.roomPicked=false; S.wPicked=false; S.quiz=null; S.kelvin=2700; S.dimmable=false; S.oldW=60; S.count=1; S.guess=200; S.compare=false;
+    if (S.room!=="living"){ S.room="living"; S.sqft=250; S.bulbs=4; S.lmIdx=null; S.shape="a19"; buildScene(); } else { S.shape="a19"; S.lmIdx=null; }
     go(0);
   } else go(S.step+1);
 });
