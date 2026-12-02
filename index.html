@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
   tailwind.config = {
@@ -18,7 +19,8 @@
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-        body: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
+        sans: ['"Atkinson Hyperlegible Next"', '"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
+        body: ['"Atkinson Hyperlegible Next"', '"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
         meter: ['"Share Tech Mono"', 'ui-monospace', 'monospace']
       }
     } }
@@ -35,9 +37,11 @@
     --line:rgba(255,255,255,.13); --ink:#f3f5f8; --dim:#b4bccb;
     --good:#6ee79a; --warn:#ffc061; --bad:#ff7d7d;
     --glow: rgb(var(--glow-rgb));
+    --font-body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
   }
   html,body{background:var(--night);color:var(--ink)}
-  body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  body{font-family:var(--font-body);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  p,li,small,label,.lead,.explain,.choice,.tile{font-family:var(--font-body)}
   h1,h2,h3,.display{font-family:"Bricolage Grotesque",system-ui,sans-serif;text-wrap:balance}
   .meter{font-family:"Share Tech Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}
   button{-webkit-tap-highlight-color:transparent}
@@ -52,11 +56,11 @@
   #compareBar::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 12px #fff}
   #compareBar .grip{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;
     background:#fff;color:#111;display:grid;place-items:center;font-weight:700;font-size:1.3rem;box-shadow:0 4px 20px rgba(0,0,0,.5);cursor:ew-resize}
-  .cmp-label{position:absolute;bottom:18px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.7);font-weight:700;font-size:.85rem;white-space:nowrap}
+  .cmp-label{position:absolute;top:18px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.7);font-weight:700;font-size:.85rem;white-space:nowrap}
 
   /* HUD */
-  #hud{position:absolute;z-index:5;left:max(16px,env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));
-    display:flex;flex-direction:column;gap:8px}
+  #hud{position:absolute;z-index:5;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;
+    display:flex;flex-direction:column-reverse;gap:8px}
   .brand-mark{width:34px;height:34px;filter:drop-shadow(0 0 10px var(--glow))}
   .readout{display:flex;gap:6px;flex-wrap:wrap}
   .readout span{background:rgba(0,0,0,.62);border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:.9rem;backdrop-filter:blur(6px)}
@@ -80,6 +84,20 @@
   .sbulb.done::after{background:rgb(var(--glow-rgb)/.6);box-shadow:0 0 10px rgb(var(--glow-rgb)/.5)}
   .sbulb.now::after{background:var(--glow);animation:pulse-glow 1.8s ease-in-out infinite}
   .sbulb:disabled{cursor:default}
+
+  .home-btn{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--glow);background:var(--glass-2);transition:border-color .2s,transform .15s}
+  .home-btn:hover{border-color:var(--glow);transform:translateY(-1px)}
+  .home-btn:disabled{opacity:.3;cursor:default;transform:none}
+
+  /* Explore mode: highlighted fixtures in the room */
+  .ring{fill:none;stroke:rgb(var(--glow-rgb));stroke-width:5;transform-box:fill-box;transform-origin:center;animation:ring-pulse 1.8s ease-out infinite}
+  .ring.r2{animation-delay:.9s}
+  .ring-core{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:8 7;transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}
+  .mark-label{animation:puff-in-center .45s cubic-bezier(.47,0,.745,.715) both}
+  @keyframes ring-pulse{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.6);opacity:0}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .tile .here{font-family:"Share Tech Mono",monospace;font-size:.66rem;letter-spacing:.06em;color:var(--good)}
+  .tile.away{opacity:.6}
 
   /* Choice cards */
   .choice{width:100%;text-align:left;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;
@@ -223,6 +241,7 @@
     #panel{border-radius:26px 26px 0 0;border-bottom:0;min-height:56svh;margin-top:-18px;
       padding:14px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
     .readout span:nth-child(n+3){display:none}
+    #hud{bottom:26px}
     #navBar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--night) 30%);padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
   }
   /* Laptop / desktop / landscape tablet: full-bleed room + floating control dock */
@@ -269,10 +288,12 @@
         <radialGradient id="poolG"><stop offset="0" class="gs" stop-opacity=".6"/><stop offset="1" class="gs" stop-opacity="0"/></radialGradient>
         <radialGradient id="holeG"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset=".5" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
         <mask id="darkMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="800"><rect width="1200" height="800" fill="#fff"/><g id="holes"></g></mask>
+        <mask id="spotMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="800"><rect width="1200" height="800" fill="#fff"/><g id="spotHoles"></g></mask>
         <clipPath id="clipL"><rect id="clipLr" x="0" y="0" width="1200" height="800"/></clipPath>
         <clipPath id="clipR"><rect id="clipRr" x="1200" y="0" width="0" height="800"/></clipPath>
       </defs>
       <g id="art"></g>
+      <g id="ghost"></g>
       <g id="note"></g>
       <rect id="tintA" width="1200" height="800" clip-path="url(#clipL)" style="mix-blend-mode:multiply" opacity=".62"/>
       <rect id="tintB" width="1200" height="800" clip-path="url(#clipR)" style="mix-blend-mode:multiply" opacity=".62"/>
@@ -280,6 +301,8 @@
       <g id="glows" style="mix-blend-mode:screen"></g>
       <rect id="dark" width="1200" height="800" fill="#04050a" mask="url(#darkMask)" opacity=".95"/>
       <rect id="glare" width="1200" height="800" fill="#fff" opacity="0"/>
+      <rect id="spotDim" width="1200" height="800" fill="#000" mask="url(#spotMask)" opacity="0" style="transition:opacity .4s"/>
+      <g id="marks"></g>
     </svg>
     <div class="vignette"></div>
     <div id="compareBar" aria-hidden="true">
@@ -298,7 +321,10 @@
   </section>
 
   <section id="panel" class="glass" aria-live="polite">
-    <nav class="string mb-4" id="progress" aria-label="Progress"></nav>
+    <div class="flex items-center gap-3 mb-4">
+      <button id="home" class="home-btn" type="button" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+      <nav class="string flex-1" id="progress" aria-label="Progress"></nav>
+    </div>
     <div id="panelBody"></div>
     <div id="navBar" class="flex justify-between gap-3 pt-4 mt-3" style="border-top:1px solid var(--line)">
       <button class="btn-ghost" id="back" type="button">← Back</button>
@@ -903,7 +929,32 @@ var PATHS = {
   replace:["why","room","shape","oldwatts","mood","cost","decoder","card"],
   plan:   ["why","room","mood","size","shape","cost","decoder","card"]
 };
-var LABELS = {why:"Start",room:"Room",shape:"Shape",oldwatts:"Old bulb",mood:"Color",size:"Brightness",cost:"Cost",decoder:"Read the box",card:"Bulb ID"};
+PATHS.free = ["why","free"];
+// Where each bulb shape is usually found, per room (viewBox coordinates).
+// d:"can" / d:"sconce" draws a fixture that the base artwork doesn't include.
+var SPOTS = {
+  living:  {a19:[{x:600,y:42,t:"Ceiling light"},{x:880,y:306,t:"Floor lamp"}],
+            a21:[{x:880,y:306,t:"Bright floor lamp"}],
+            br30:[{x:420,y:22,t:"Recessed can light",d:"can"},{x:780,y:22,t:"Recessed can light",d:"can"}],
+            b11:[{x:470,y:240,t:"Wall sconce",d:"sconce"},{x:730,y:240,t:"Wall sconce",d:"sconce"}]},
+  bedroom: {a19:[{x:600,y:42,t:"Ceiling light"},{x:846,y:404,t:"Bedside lamp"}],
+            br30:[{x:420,y:22,t:"Recessed can light",d:"can"},{x:780,y:22,t:"Recessed can light",d:"can"}],
+            b11:[{x:390,y:290,t:"Wall sconce",d:"sconce"},{x:810,y:290,t:"Wall sconce",d:"sconce"}]},
+  kitchen: {a19:[{x:450,y:240,t:"Pendant lights"},{x:600,y:240,t:"Pendant lights"},{x:750,y:240,t:"Pendant lights"}],
+            br30:[{x:280,y:22,t:"Recessed can light",d:"can"},{x:920,y:22,t:"Recessed can light",d:"can"}]},
+  bathroom:{g25:[{x:575,y:180,t:"Vanity bar globes"},{x:630,y:180,t:"Vanity bar globes"},{x:685,y:180,t:"Vanity bar globes"}],
+            a19:[{x:600,y:42,t:"Ceiling light"}],
+            br30:[{x:330,y:22,t:"Recessed can over the tub",d:"can"}]},
+  office:  {a19:[{x:600,y:42,t:"Ceiling light"},{x:488,y:366,t:"Desk lamp"}],
+            a21:[{x:600,y:42,t:"Bright ceiling fixture"}],
+            br30:[{x:380,y:22,t:"Recessed can light",d:"can"},{x:820,y:22,t:"Recessed can light",d:"can"}]}
+};
+var ELSEWHERE = {
+  a19:"almost every room", a21:"garages, basements and big bright fixtures",
+  br30:"kitchens, hallways and living rooms with ceiling cans", g25:"bathroom vanity bars",
+  b11:"chandeliers in dining rooms and decorative wall sconces"
+};
+var LABELS = {free:"Explore",why:"Start",room:"Room",shape:"Shape",oldwatts:"Old bulb",mood:"Color",size:"Brightness",cost:"Cost",decoder:"Read the box",card:"Bulb ID"};
 
 /* ================= STATE ================= */
 var S = {
@@ -912,7 +963,7 @@ var S = {
   sqft:250, bulbs:4, lmIdx:null, stepsL:6, stepsW:5, pacing:false,
   shape:"a19", dimmable:false, oldW:60, count:1,
   hours:3, rate:0.17, guess:200, played:false, year:0,
-  decoded:{}, lastDecode:null, flipped:false, muted:false, power:0
+  decoded:{}, lastDecode:null, flipped:false, muted:false, power:0, fshape:"a19"
 };
 
 /* ================= HELPERS ================= */
@@ -1035,7 +1086,7 @@ function buildScene(){
     var cx=n.x+n.w/2, cy=n.y+n.h/2, fs=Math.max(11, Math.min(14, n.h/4.6));
     $("#note").setAttribute("transform","rotate("+(n.rotate||0)+" "+cx+" "+cy+")");
     $("#note").innerHTML = lines.map(function(t,i){
-      return '<text x="'+(n.x+8)+'" y="'+(n.y+fs*1.5+i*fs*1.35)+'" font-family="Atkinson Hyperlegible, sans-serif" font-size="'+fs+'" fill="#23262d">'+t+'</text>';
+      return '<text x="'+(n.x+8)+'" y="'+(n.y+fs*1.5+i*fs*1.35)+'" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, sans-serif" font-size="'+fs+'" fill="#23262d">'+t+'</text>';
     }).join("");
   } else $("#note").innerHTML = "";
 }
@@ -1128,11 +1179,73 @@ V.why = {
         '<span class="ico a-burnt">'+bulbIcon("burnt",60)+'</span><span><b class="text-lg">A bulb burned out</b><small>Match your old bulb with the right LED replacement. About 2 minutes.</small></span></button>' +
       '<button class="choice" data-act="path" data-v="plan" aria-pressed="'+(S.path==="plan")+'">' +
         '<span class="ico">'+bulbIcon("plan",60)+'</span><span><b class="text-lg">I\'m lighting a room</b><small>Work out the right brightness, color and number of bulbs.</small></span></button>' +
+      '<button class="choice" data-act="path" data-v="free" aria-pressed="'+(S.path==="free")+'">' +
+        '<span class="ico" style="width:60px;display:grid;place-items:center">'+lineIcon('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',46)+'</span><span><b class="text-lg">Just explore</b><small>Pick any bulb, see where it goes in a room and play with its color.</small></span></button>' +
     '</div>' +
     '<p class="lead mt-5 text-sm">Along the way you\'ll learn the 5 things that matter: <b class="text-ink">the room</b>, <b class="text-ink">light color</b>, <b class="text-ink">lumens</b>, <b class="text-ink">watts</b> and <b class="text-ink">cost</b>.</p>';
   },
   ready:function(){ return !!S.path; }
 };
+
+V.free = {
+  html:function(){
+    var here = SPOTS[S.room][S.fshape] || [];
+    var homes = Object.keys(ROOMS).filter(function(id){ return SPOTS[id][S.fshape]; });
+    var names = here.map(function(s){ return s.t; }).filter(function(t,i,a){ return a.indexOf(t)===i; });
+    var sh = SHAPES[S.fshape];
+    return h2("Explore", "Bulb explorer", "Pick a bulb. The places it usually goes light up in the room.") +
+    '<div class="flex flex-wrap gap-2 mt-4">' +
+    Object.keys(ROOMS).map(function(id){
+      return '<button class="tile !flex-row !py-2 !px-3 !gap-2 text-sm" data-act="room" data-v="'+id+'" aria-pressed="'+(id===S.room)+'"><span style="color:var(--glow)">'+lineIcon(ROOMS[id].ico,20)+'</span>'+ROOMS[id].name+'</button>';
+    }).join("") + '</div>' +
+    '<div class="grid grid-cols-3 gap-2 mt-3 stagger">' +
+    Object.keys(SHAPES).map(function(id){
+      var s=SHAPES[id], inRoom=!!SPOTS[S.room][id];
+      return '<button class="tile'+(inRoom?'':' away')+'" data-act="fshape" data-v="'+id+'" aria-pressed="'+(id===S.fshape)+'">'+bulbIcon(id,48)+'<b class="text-sm">'+s.name+' <span class="meter text-dim">'+s.code+'</span></b>'+(inRoom?'<span class="here">● IN THIS ROOM</span>':'<small>not usual here</small>')+'</button>';
+    }).join("") + '</div>' +
+    '<div class="explain mt-4 a-rise" id="freeInfo"><b>'+sh.name+' ('+sh.code+', '+sh.base+' base)</b><br>' +
+      (here.length ? 'In a '+room().name.toLowerCase()+' you\'ll find it in the <b>'+names.join('</b> and <b>').toLowerCase()+'</b>. ' : 'You won\'t usually find this bulb in a '+room().name.toLowerCase()+'. ') +
+      'It\'s typically used in '+ELSEWHERE[S.fshape]+'.' +
+      (!here.length && homes.length ? '<div class="flex flex-wrap gap-2 mt-2">'+homes.map(function(id){ return '<button class="btn-ghost !min-h-0 !py-1 !px-3 text-sm" data-act="room" data-v="'+id+'">Show me the '+ROOMS[id].name.toLowerCase()+' →</button>'; }).join("")+'</div>' : '') +
+    '</div>' +
+    '<label for="kRange" class="flex justify-between mt-5 font-bold"><span>Light color</span><span class="meter text-glow" id="kOut">'+S.kelvin+'K · '+kName(S.kelvin)+'</span></label>' +
+    '<input id="kRange" class="glow-range k-range" type="range" min="2200" max="6500" step="100" value="'+S.kelvin+'" data-bind="kelvin">' +
+    '<div class="flex justify-between meter text-xs text-dim"><span>2200K WARM</span><span>6500K COOL</span></div>' +
+    '<div class="flex flex-wrap gap-2 mt-3">' + K_SNAP.map(function(k){
+      return '<button class="tile !flex-row !py-2 !px-3 meter text-sm" data-act="fk" data-v="'+k+'" aria-pressed="'+(k===S.kelvin)+'">'+k+'K</button>'; }).join("") + '</div>' +
+    '<div id="kFb">'+kFeedback()+'</div>';
+  },
+  update:function(){
+    $("#kOut").textContent = S.kelvin+"K · "+kName(S.kelvin);
+    $("#kFb").innerHTML = kFeedback();
+    $("#kRange").value = S.kelvin;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-act="fk"]'), function(b){ b.setAttribute("aria-pressed", +b.dataset.v===S.kelvin); });
+  }
+};
+
+function drawMarks(){
+  var on = currentId()==="free", spots = on ? (SPOTS[S.room][S.fshape] || []) : [];
+  $("#ghost").innerHTML = spots.filter(function(s){ return s.d; }).map(function(s){
+    if (s.d==="can") return '<ellipse cx="'+s.x+'" cy="'+s.y+'" rx="34" ry="10" fill="#cfc9bf"/><ellipse cx="'+s.x+'" cy="'+(s.y+1)+'" rx="25" ry="6" class="lit" fill="#fff6dc"/>';
+    return '<rect x="'+(s.x-12)+'" y="'+(s.y+30)+'" width="24" height="34" rx="5" fill="#8a7a66"/><path d="M'+s.x+' '+(s.y+30)+' v-6" stroke="#8a7a66" stroke-width="6"/>' +
+      '<path d="M'+s.x+' '+(s.y-14)+' c8 10 9 18 0 26 c-9 -8 -8 -16 0 -26z" class="lit" fill="#fff6dc"/>';
+  }).join("");
+  // re-collect lit elements so drawn fixtures glow in the current color
+  lits = Array.prototype.slice.call(document.querySelectorAll("#art .lit, #ghost .lit"));
+  $("#spotHoles").innerHTML = spots.map(function(s){ return '<circle cx="'+s.x+'" cy="'+s.y+'" r="120" fill="url(#holeG)"/>'; }).join("");
+  $("#spotDim").setAttribute("opacity", spots.length ? ".45" : "0");
+  var seen = {};
+  $("#marks").innerHTML = spots.map(function(s){
+    var label = "";
+    if (!seen[s.t]){
+      seen[s.t] = true;
+      var w = Math.round(s.t.length*10.5 + 34), ly = s.y + 96 > 760 ? s.y - 80 : s.y + 82;
+      label = '<g class="mark-label" transform="translate('+s.x+','+ly+')"><rect x="'+(-w/2)+'" y="-19" width="'+w+'" height="36" rx="18" fill="rgba(0,0,0,.8)" stroke="rgb(var(--glow-rgb))" stroke-width="2"/>' +
+        '<text text-anchor="middle" y="6" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="19" fill="#ffffff">'+s.t+'</text></g>';
+    }
+    return '<g><circle cx="'+s.x+'" cy="'+s.y+'" r="46" class="ring"/><circle cx="'+s.x+'" cy="'+s.y+'" r="46" class="ring r2"/><circle cx="'+s.x+'" cy="'+s.y+'" r="40" class="ring-core"/></g>' + label;
+  }).join("");
+}
 
 V.room = {
   html:function(){
@@ -1335,7 +1448,7 @@ function jarsSVG(){
       '<rect x="'+(x+8)+'" y="42" width="94" height="12" rx="4" fill="#3b3f4a"/>' +
       '<g id="jd'+id+'"></g>' +
       '<text x="'+(x+55)+'" y="30" text-anchor="middle" font-family="Share Tech Mono, monospace" font-size="22" fill="#ffffff" id="jv'+id+'">$0</text>' +
-      '<text x="'+(x+55)+'" y="226" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="15" fill="'+col+'">'+label+'</text>';
+      '<text x="'+(x+55)+'" y="226" text-anchor="middle" font-family="Atkinson Hyperlegible Next, Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="15" fill="'+col+'">'+label+'</text>';
   };
   return '<svg class="jar-svg mt-2" viewBox="0 0 320 232" role="img" aria-label="Money spent on old-style bulbs compared with LED">' +
     '<defs><pattern id="coinPat" width="22" height="9" patternUnits="userSpaceOnUse"><rect width="22" height="9" fill="#d9a520"/><ellipse cx="11" cy="4.5" rx="10" ry="3.6" fill="#f5c542" stroke="#a87a12" stroke-width="1"/></pattern></defs>' +
@@ -1476,7 +1589,7 @@ function render(animate){
   body.innerHTML = '<div class="'+(animate?'a-right':'calm')+'">'+v.html()+'</div>';
   body.scrollTop = animate ? 0 : keep;
   if (v.after && animate) v.after(); else if (v.after && id==="cost") v.after();
-  progress(); nav(); paintScene();
+  drawMarks(); progress(); nav(); paintScene();
   if (id==="size") bindKnob();
 }
 function progress(){
@@ -1488,6 +1601,8 @@ function progress(){
 }
 function nav(){
   $("#back").disabled = S.step===0;
+  $("#home").disabled = S.step===0;
+  $("#next").hidden = S.path==="free" && S.step===steps().length-1;
   var last = S.step===steps().length-1;
   $("#next").textContent = last ? "Start over ↺" : "Next: " + LABELS[steps()[S.step+1]] + " →";
   $("#next").disabled = !last && !!V[currentId()].ready && !V[currentId()].ready();
@@ -1515,6 +1630,8 @@ $("#panel").addEventListener("click", function(e){
   switch(act){
     case "path": S.path=v; S.maxStep=0; sClick(); go(1); break;
     case "room": setRoom(v); break;
+    case "fshape": S.fshape=v; sTick(); render(false); reanimate($("#freeInfo"),"a-puff"); break;
+    case "fk": S.kelvin=+v; sTick(); paintScene(); V.free.update(); break;
     case "shape": S.shape=v; sTick(); render(false); break;
     case "dimmer": S.dimmable=!S.dimmable; sClick(); render(false); break;
     case "oldw":
@@ -1564,10 +1681,11 @@ function incr(k,d){
 }
 $("#panel").addEventListener("input", function(e){
   var t=e.target; if (!t.dataset || !t.dataset.bind) return;
-  if (t.dataset.bind==="kelvin"){ S.kelvin=+t.value; paintScene(); V.mood.update(); }
+  if (t.dataset.bind==="kelvin"){ S.kelvin=+t.value; paintScene(); var vv=V[currentId()]; if (vv.update) vv.update(); }
   if (t.dataset.bind==="guess"){ S.guess=+t.value; $("#gOut").textContent="$"+S.guess+(S.guess>=1000?"+":""); if (S.played) revealCost(); }
 });
 $("#back").addEventListener("click", function(){ go(S.step-1); });
+$("#home").addEventListener("click", function(){ S.compare=false; sClick(); go(0); });
 $("#next").addEventListener("click", function(){
   if (S.step===steps().length-1){
     S.path=null; S.maxStep=0; S.decoded={}; S.lastDecode=null; S.flipped=false; S.played=false; S.year=0;
